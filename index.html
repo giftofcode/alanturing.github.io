@@ -351,12 +351,7 @@
   <footer>
     THE TURING LEGACY | PRESENTED BY AI INTERN SQUAD
   </footer>
-window.addEventListener("scroll",()=>{
-  const scrollTop = window.scrollY;
-  const height = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = (scrollTop / height) * 100;
-  document.getElementById("progressLine").style.width = progress + "%";
-});
+
   <script>
     function goTo(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
     function goTop(){window.scrollTo({top:0,behavior:"smooth"})}
@@ -414,6 +409,5 @@ window.addEventListener("scroll",()=>{
   }
 });
   </script>
-
 </body>
-  <html>
+</html>
