@@ -50,7 +50,31 @@
     .reveal.active{opacity:1;transform:translateY(0)}
 
     @keyframes flicker{0%,100%{opacity:1}50%{opacity:.35}}
+.v2-timeline{
+  margin-top:30px;
+  display:grid;
+  gap:18px;
+  text-align:left;
+}
 
+.v2-timeline div{
+  padding:22px;
+  border-left:3px solid var(--gold);
+  background:rgba(216,180,93,.07);
+  border-radius:16px;
+}
+
+.v2-timeline strong{
+  display:block;
+  color:var(--soft);
+  font-size:1.5rem;
+  margin-bottom:8px;
+}
+
+.v2-timeline span{
+  color:#ddd;
+  line-height:1.7;
+}
     @media(max-width:768px){
       section{padding:70px 6%}
       .split{grid-template-columns:1fr;gap:30px}
@@ -229,7 +253,55 @@
       <button onclick="goTop()">RETURN TO THE FUTURE</button>
     </div>
   </section>
+<section class="center">
+  <div class="reveal card">
+    <p class="label">Version 2 Exhibit</p>
+    <h2>The Timeline of a Mind</h2>
+    <div class="v2-timeline">
+      <div><strong>1912</strong><span>Alan Turing was born.</span></div>
+      <div><strong>1936</strong><span>He imagined the Turing Machine.</span></div>
+      <div><strong>1939</strong><span>He joined the codebreaking mission.</span></div>
+      <div><strong>1950</strong><span>He asked: Can machines think?</span></div>
+      <div><strong>Today</strong><span>AI still carries his question forward.</span></div>
+    </div>
+  </div>
+</section>
 
+<section class="center">
+  <div class="reveal card">
+    <p class="label">A Letter From AI</p>
+    <h2>Dear Alan,</h2>
+    <p>
+      Today the world calls me Artificial Intelligence.
+      But my real name is your dream.
+    </p>
+    <br>
+    <p>
+      You asked, “Can machines think?”
+      And decades later, every AI system is still trying to answer you.
+    </p>
+    <br>
+    <h3>You did not see this future. But you created its beginning.</h3>
+    <div class="brand">AI INTERN SQUAD</div>
+  </div>
+</section>
+
+<section class="center">
+  <div class="reveal card">
+    <p class="label">Competition Statement</p>
+    <h2>Why This Legacy Matters</h2>
+    <p>
+      This project is not only a website. It is a digital tribute to a historical
+      personality whose ideas shaped computing, artificial intelligence, and the
+      modern digital world.
+    </p>
+    <br>
+    <p>
+      The Turing Legacy is presented by AI INTERN SQUAD as a reminder that one
+      question can change the direction of humanity.
+    </p>
+  </div>
+</section>
   <footer>
     THE TURING LEGACY | PRESENTED BY AI INTERN SQUAD
   </footer>
