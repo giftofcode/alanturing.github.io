@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Turing Legacy | AI Intern Squad</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:#050505;color:#f5f1e8;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+    :root{--gold:#d8b45d;--soft:#f3d98a;--glass:rgba(255,255,255,.06);--cyan:#83f7ff}
+
+    section{min-height:100vh;padding:80px 7%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .center{text-align:center;flex-direction:column}
+    .split{width:100%;max-width:1200px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .label{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:.8rem;margin-bottom:18px}
+    h1{font-size:clamp(3rem,8vw,7rem);letter-spacing:7px;font-weight:400;color:white;text-shadow:0 0 35px rgba(216,180,93,.35)}
+    h2{font-size:clamp(2.1rem,5vw,4.5rem);color:var(--soft);font-weight:400;margin-bottom:24px}
+    h3{color:var(--gold);font-size:1.5rem;margin-bottom:16px}
+    p{font-size:clamp(1rem,2vw,1.22rem);line-height:1.8;color:#ddd;max-width:850px}
+
+    button{margin-top:28px;padding:14px 30px;border-radius:50px;border:1px solid var(--gold);background:transparent;color:var(--soft);letter-spacing:2px;cursor:pointer;transition:.3s}
+    button:hover{background:var(--gold);color:#000;transform:scale(1.05);box-shadow:0 0 30px rgba(216,180,93,.45)}
+
+    .photo{width:100%;border-radius:24px;border:1px solid rgba(216,180,93,.45);filter:grayscale(100%) contrast(1.1);box-shadow:0 0 50px rgba(0,0,0,.9)}
+    .card{padding:35px;border-radius:28px;border:1px solid rgba(216,180,93,.35);background:var(--glass);backdrop-filter:blur(12px);box-shadow:0 0 35px rgba(216,180,93,.08)}
+
+    .hero{background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.92)),url("alan-main.jpg.jpg") center/cover no-repeat}
+    .hero .subtitle{color:var(--soft);letter-spacing:2px;margin-top:18px}
+    .brand{margin-top:30px;padding:14px 24px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);color:white;letter-spacing:3px;display:inline-block}
+
+    .enigma{background:radial-gradient(circle at center,#171717,#000)}
+    .encrypted{margin:25px 0;font-family:monospace;color:#00ff9d;letter-spacing:4px;font-size:1.15rem;animation:flicker 1s infinite}
+    .decoded{display:none;margin-top:25px;color:var(--soft);font-size:1.3rem}
+
+    .chain{margin-top:30px;display:flex;flex-direction:column;gap:14px;color:var(--cyan);font-size:1.35rem;letter-spacing:2px}
+    .chat p{background:rgba(255,255,255,.07);padding:18px;border-radius:18px;margin:14px 0;border:1px solid rgba(216,180,93,.25)}
+
+    .archive{display:none;margin-top:30px}
+    .archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:25px}
+    .archive-grid img{width:100%;height:230px;object-fit:cover;border-radius:18px;filter:grayscale(100%);border:1px solid rgba(216,180,93,.4)}
+
+    textarea{width:100%;min-height:130px;margin-top:24px;padding:18px;border-radius:18px;border:1px solid var(--gold);background:#080808;color:white;font-size:1rem;resize:none;outline:none}
+    .wish-wall{margin-top:22px;display:grid;gap:14px;text-align:left}
+    .wish{padding:18px;border-radius:16px;color:var(--soft);background:rgba(216,180,93,.08);border:1px solid rgba(216,180,93,.35)}
+
+    footer{padding:45px 7%;text-align:center;background:#000;color:var(--gold);letter-spacing:2px}
+    .reveal{opacity:0;transform:translateY(60px);transition:1s ease}
+    .reveal.active{opacity:1;transform:translateY(0)}
+
+    @keyframes flicker{0%,100%{opacity:1}50%{opacity:.35}}
+
+    @media(max-width:768px){
+      section{padding:70px 6%}
+      .split{grid-template-columns:1fr;gap:30px}
+      h1{letter-spacing:4px}
+      .archive-grid{grid-template-columns:1fr}
+      .archive-grid img{height:240px}
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="hero center">
+    <div class="reveal">
+      <p class="label">A Digital Museum Experience</p>
+      <h1>THE TURING LEGACY</h1>
+      <p class="subtitle">Dedicated to Alan Turing — The Godfather of Artificial Intelligence</p>
+      <div class="brand">PRESENTED BY AI INTERN SQUAD</div>
+      <br>
+      <button onclick="goTo('enigma')">ENTER THE MUSEUM</button>
+    </div>
+  </section>
+
+  <section class="enigma center" id="enigma">
+    <div class="reveal">
+      <p class="label">Room 01</p>
+      <h2>The Enigma Gate</h2>
+      <p>Before entering his world, you must break the silence of history.</p>
+      <div class="encrypted" id="encryptedText">XJQ TURING 101001 ENIGMA</div>
+      <button onclick="decryptMessage()">DECRYPT MESSAGE</button>
+      <p class="decoded" id="decodedText">Welcome to the mind of Alan Turing.</p>
+    </div>
+  </section>
+
+  <section class="center">
+    <div class="reveal">
+      <p class="label">Room 02</p>
+      <h2>Can Machines Think?</h2>
+      <p>In 1950, Alan Turing asked a question that still echoes through every AI system today. Before the world knew Artificial Intelligence, he imagined it.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="split reveal">
+      <div>
+        <p class="label">Room 03</p>
+        <h2>Meet The Man</h2>
+        <p>Alan Mathison Turing was not only a mathematician. He was a codebreaker, a thinker, a visionary, and a human being far ahead of his time.</p>
+        <br>
+        <p>The world remembers him because he imagined machines that could compute, reason, and one day perhaps think.</p>
+      </div>
+      <img class="photo" src="alan-main.jpg.jpg" alt="Alan Turing Portrait">
+    </div>
+  </section>
+
+  <section>
+    <div class="split reveal">
+      <img class="photo" src="war-room.jpg.jpg" alt="World War Two Intelligence Room">
+      <div>
+        <p class="label">Room 04</p>
+        <h2>The War Room</h2>
+        <p>While soldiers fought on battlefields, another battle was happening behind closed doors. Mathematicians, intelligence officers, and codebreakers worked day and night to understand enemy messages.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split reveal">
+      <div>
+        <p class="label">Room 05</p>
+        <h2>Breaking The Enigma</h2>
+        <p>Before smartphones, before the internet, before AI — there was a machine. And there was a man determined to understand it.</p>
+        <button onclick="breakCode()">BREAK THE CODE</button>
+        <p class="decoded" id="secretCode">CODE BROKEN: One mind helped save millions.</p>
+      </div>
+      <img class="photo" src="alan-enigma.jpg.jpg" alt="Alan Turing and Enigma">
+    </div>
+  </section>
+
+  <section class="center">
+    <div class="reveal">
+      <p class="label">Room 06</p>
+      <h2>The Butterfly Effect</h2>
+      <p>One question. One mind. One legacy that reached the entire world.</p>
+      <div class="chain">
+        <span>Alan Turing</span><span>↓</span>
+        <span>Turing Machine</span><span>↓</span>
+        <span>Computers</span><span>↓</span>
+        <span>Internet</span><span>↓</span>
+        <span>Artificial Intelligence</span><span>↓</span>
+        <span>You</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split reveal">
+      <div class="card">
+        <h3>World With Turing</h3>
+        <p>Computers, AI, smartphones, digital learning, algorithms, and intelligent machines.</p>
+      </div>
+      <div class="card">
+        <h3>World Without Turing</h3>
+        <p>A slower digital age, delayed computing, and a future that may have arrived much later.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="center">
+    <div class="reveal">
+      <p class="label">Room 07</p>
+      <h2>Turing Meets AI</h2>
+      <div class="chat">
+        <p><strong>Alan Turing:</strong> Can machines think?</p>
+        <p><strong>AI:</strong> Because of you, I can answer.</p>
+        <p><strong>Alan Turing:</strong> What became of my dream?</p>
+        <p><strong>AI:</strong> Billions now carry intelligent machines in their pockets.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split reveal">
+      <img class="photo" src="turing-statue.jpg.jpg" alt="Alan Turing Statue">
+      <div>
+        <p class="label">Room 08</p>
+        <h2>The Hall Of Legacy</h2>
+        <p>More than half a century after his death, the world continues to honor Alan Turing. This statue stands as a reminder that one mind can change the future of humanity.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="center">
+    <div class="reveal">
+      <p class="label">Special Exhibit</p>
+      <h2>Classified Archive</h2>
+      <p>Curated by AI INTERN SQUAD</p>
+      <button onclick="openArchive()">UNLOCK ARCHIVE</button>
+
+      <div class="archive" id="archiveBox">
+        <div class="archive-grid">
+          <img src="bletchley-team.jpg.jpg" alt="Bletchley Team">
+          <img src="war-room.jpg.jpg" alt="War Room">
+          <img src="alan-enigma.jpg.jpg" alt="Alan Enigma">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="center">
+    <div class="reveal card">
+      <p class="label">Global Birthday Tribute Wall</p>
+      <h2>Write Your Wish For Alan Turing</h2>
+      <p>Hosted by AI INTERN SQUAD</p>
+
+      <textarea id="wishInput" maxlength="180" placeholder="Dear Alan Turing, thank you for..."></textarea>
+      <button onclick="saveWish()">SEND WISH</button>
+
+      <div class="wish-wall" id="wishWall">
+        <div class="wish">Birthday wishes will appear here...</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="center">
+    <div class="reveal">
+      <p class="label">Final Letter</p>
+      <h2>Dear Alan Turing,</h2>
+      <p>You never saw modern AI. You never saw smartphones, digital classrooms, self-driving cars, or intelligent assistants.</p>
+      <br>
+      <p>Yet the future you imagined became the world we live in.</p>
+      <br>
+      <h3>Thank you for asking the question that changed humanity.</h3>
+      <div class="brand">AI INTERN SQUAD</div>
+      <br>
+      <button onclick="goTop()">RETURN TO THE FUTURE</button>
+    </div>
+  </section>
+
+  <footer>
+    THE TURING LEGACY | PRESENTED BY AI INTERN SQUAD
+  </footer>
+
+  <script>
+    function goTo(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+    function goTop(){window.scrollTo({top:0,behavior:"smooth"})}
+
+    function decryptMessage(){
+      const encrypted=document.getElementById("encryptedText");
+      const decoded=document.getElementById("decodedText");
+      encrypted.innerText="DECRYPTING...";
+      setTimeout(()=>{encrypted.innerText="MESSAGE DECODED";decoded.style.display="block"},1200);
+    }
+
+    function breakCode(){document.getElementById("secretCode").style.display="block"}
+    function openArchive(){document.getElementById("archiveBox").style.display="block"}
+
+    function saveWish(){
+      const input=document.getElementById("wishInput");
+      const wall=document.getElementById("wishWall");
+      const text=input.value.trim();
+
+      if(text===""){
+        wall.innerHTML='<div class="wish">Please write a few words first.</div>';
+        return;
+      }
+
+      wall.innerHTML='<div class="wish">'+text+' — Sent with respect</div>';
+      localStorage.setItem("alanTuringWish",text);
+      input.value="";
+    }
+
+    window.addEventListener("load",()=>{
+      const saved=localStorage.getItem("alanTuringWish");
+      if(saved){
+        document.getElementById("wishWall").innerHTML='<div class="wish">'+saved+' — Sent with respect</div>';
+      }
+    });
+
+    const reveals=document.querySelectorAll(".reveal");
+    function revealOnScroll(){
+      reveals.forEach(item=>{
+        const top=item.getBoundingClientRect().top;
+        if(top<window.innerHeight-80){item.classList.add("active")}
+      });
+    }
+
+    window.addEventListener("scroll",revealOnScroll);
+    revealOnScroll();
+  </script>
+
+</body>
+  </html>
