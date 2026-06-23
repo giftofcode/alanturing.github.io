@@ -403,7 +403,17 @@ window.addEventListener("scroll",()=>{
 
     window.addEventListener("scroll",revealOnScroll);
     revealOnScroll();
+   window.addEventListener("scroll",()=>{
+  const scrollTop = window.scrollY;
+  const height = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / height) * 100;
+
+  const bar = document.getElementById("progressLine");
+  if(bar){
+    bar.style.width = progress + "%";
+  }
+});
   </script>
 
 </body>
-  </html>
+  <html>
