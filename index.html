@@ -75,6 +75,47 @@
   color:#ddd;
   line-height:1.7;
 }
+   .progress-line{
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--soft));
+  z-index:9999;
+  box-shadow:0 0 18px rgba(216,180,93,.8);
+}
+
+.museum-nav{
+  position:fixed;
+  top:16px;
+  left:50%;
+  transform:translateX(-50%);
+  width:90%;
+  max-width:900px;
+  padding:10px 14px;
+  border:1px solid rgba(216,180,93,.35);
+  border-radius:50px;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(14px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  z-index:9998;
+  box-shadow:0 0 25px rgba(0,0,0,.6);
+}
+
+.nav-logo{
+  color:var(--soft);
+  letter-spacing:2px;
+  font-size:.8rem;
+}
+
+.museum-nav button{
+  margin:0;
+  padding:8px 16px;
+  font-size:.7rem;
+}
     @media(max-width:768px){
       section{padding:70px 6%}
       .split{grid-template-columns:1fr;gap:30px}
@@ -86,7 +127,12 @@
 </head>
 
 <body>
+<div class="progress-line" id="progressLine"></div>
 
+<nav class="museum-nav">
+  <div class="nav-logo">AI INTERN SQUAD</div>
+  <button onclick="goTop()">TOP</button>
+</nav>
   <section class="hero center">
     <div class="reveal">
       <p class="label">A Digital Museum Experience</p>
@@ -305,7 +351,12 @@
   <footer>
     THE TURING LEGACY | PRESENTED BY AI INTERN SQUAD
   </footer>
-
+window.addEventListener("scroll",()=>{
+  const scrollTop = window.scrollY;
+  const height = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / height) * 100;
+  document.getElementById("progressLine").style.width = progress + "%";
+});
   <script>
     function goTo(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
     function goTop(){window.scrollTo({top:0,behavior:"smooth"})}
