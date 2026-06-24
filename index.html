@@ -143,7 +143,31 @@
       <button onclick="goTo('enigma')">ENTER THE MUSEUM</button>
     </div>
   </section>
+<section class="center">
+  <div class="reveal">
+    <p class="label">The Question</p>
 
+    <h2>
+      Can Machines Think?
+    </h2>
+
+    <p>
+      In 1950, Alan Turing asked a question so powerful that it would
+      influence every computer, every smartphone, and every AI system
+      that would ever exist.
+    </p>
+
+    <br>
+
+    <button onclick="revealQuestion()">
+      WHY DOES THIS QUESTION MATTER?
+    </button>
+
+    <p class="decoded" id="questionReveal">
+      Because the modern world is still trying to answer it.
+    </p>
+  </div>
+</section>
   <section class="enigma center" id="enigma">
     <div class="reveal">
       <p class="label">Room 01</p>
@@ -353,6 +377,9 @@
   </footer>
 
   <script>
+    function revealQuestion(){
+  document.getElementById("questionReveal").style.display="block";
+    }
     function goTo(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
     function goTop(){window.scrollTo({top:0,behavior:"smooth"})}
 
